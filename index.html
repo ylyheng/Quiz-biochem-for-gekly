@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biology Quiz</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <!-- Session Selection Screen -->
+    <section id="session-select" style="display: flex; flex-direction: column;">
+      <header class="start-hero">
+        <p class="start-kicker">BIOCHEMISTRY PRACTICE</p>
+        <h1>Quiz for Gekly</h1>
+        <p class="start-subtitle">Train with all your questions in one focused session and start when ready.</p>
+        <div class="start-meta">
+          <span class="meta-chip">70 Questions</span>
+          <span class="meta-chip">Instant Feedback</span>
+          <span class="meta-chip">Score Breakdown</span>
+        </div>
+      </header>
+      <button id="btn-start-quiz">Start Quiz</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <article id="quiz-wrap" style="display: none;">
+      <progress id="progress-bar-bg" value="2" max="100"></progress>
+      <header>
+        <p id="section-label" style="color: #333; font-size: 14px;"></p>
+        <p id="q-counter" style="color: #333; font-size: 14px;"></p>
+        <h2 id="q-text" style="color: #1a1a1a; font-size: 20px; font-weight: bold;"></h2>
+      </header>
+      <fieldset id="options"></fieldset>
+      <output id="feedback"></output>
+      <footer style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem;">
+        <small id="score-mini" style="color: #333;"></small>
+        <button id="btn-next" onclick="nextQ()" disabled>Next →</button>
+      </footer>
+    </article>
+
+    <!-- Results Screen -->
+    <section id="results" style="display: none;">
+      <header>
+        <h2 style="color: #1a1a1a; margin-bottom: 1rem;">Quiz complete!</h2>
+        <p style="color: #666; margin-bottom: 1.5rem;">Here's how you did across all four sections.</p>
+      </header>
+      <figure class="stat-grid">
+        <div class="stat good"><div class="stat-num" id="r-correct"></div><div class="stat-lbl">Correct</div></div>
+        <div class="stat bad"><div class="stat-num" id="r-wrong"></div><div class="stat-lbl">Incorrect</div></div>
+        <div class="stat total"><div class="stat-num" id="r-pct"></div><div class="stat-lbl">Score</div></div>
+      </figure>
+      <section id="section-breakdown">
+        <h3 style="color: #1a1a1a; margin-bottom: 1rem;">Performance by section</h3>
+        <div id="sec-rows"></div>
+      </section>
+      <button id="btn-retry" onclick="restart()">Retake quiz</button>
+    </section>
+  </main>
+
+  <!-- External Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
